@@ -9,7 +9,7 @@ No es una publicación oficial. Cada paso indica el numeral del documento para c
 - Protección docente: orientador de procedimiento, derechos, recurso de revisión y calculadora de días hábiles.
 - Convivencia escolar: prevención, faltas y medidas, atención de incidentes, inconformidades, AEC, Consejo Escolar y lista para el CTE.
 - Conflictos entre personal: etapas de los Lineamientos.
-- Formatos imprimibles: anexos 1 a 8 del Protocolo Único, formatos RC.01 a RC.14 de los Lineamientos (RC.11, RC.13 y RC.14 resumen el texto fijo) y escritos de apoyo para protección docente.
+- Formatos imprimibles: anexos 1 a 9 del Protocolo Único, formatos RC.01 a RC.14 de los Lineamientos (RC.11, RC.13 y RC.14 resumen el texto fijo) y escritos de apoyo para protección docente.
 - Directorio de servicios del Protocolo Único y directorio propio del usuario.
 
 ## Privacidad

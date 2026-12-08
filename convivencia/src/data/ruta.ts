@@ -396,6 +396,7 @@ export const ANEXOS_PU: Record<number, { nombre: string; para: string }> = {
   6: { nombre: 'Anexo 6. Carta compromiso de madre, padre o tutor', para: 'Compromiso de cumplir los acuerdos establecidos por el colegiado.' },
   7: { nombre: 'Anexo 7. Acta de instalación del cuerpo colegiado', para: 'Se integra de forma temporal para el caso, en acoso escolar y ciberacoso. Dirección tiene voto de calidad.' },
   8: { nombre: 'Anexo 8. Registro en bitácora', para: 'Registro de incidentes, acuerdos y resoluciones.' },
+  9: { nombre: 'Anexo 9. Aviso de privacidad', para: 'Se anexa al acta de hechos. Protege los datos personales y sensibles de las personas involucradas.' },
 };
 
 export const DERECHOS = [

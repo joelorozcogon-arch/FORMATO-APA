@@ -95,7 +95,7 @@ export const FORMS_PU: FormDef[] = [
       },
     ],
     signatures: ['Nombre, cargo y firma de quien recaba la información', 'Testigo 1, nombre y firma', 'Testigo 2, nombre y firma'],
-    footer: 'Nota del Protocolo: anexar a esta acta una copia del Aviso de Privacidad.',
+    footer: 'Nota del Protocolo: anexar a esta acta una copia del Aviso de Privacidad (Anexo 9, disponible en esta sección de formatos).',
   },
   {
     id: 'pu-anexo-4',
@@ -226,5 +226,18 @@ export const FORMS_PU: FormDef[] = [
       },
     ],
     signatures: ['Madre, padre o persona tutora, nombre y firma', 'Personal docente, nombre y firma', 'Persona con funciones de dirección o figura educativa, nombre y firma'],
+  },
+  {
+    id: 'pu-anexo-9',
+    title: 'Anexo 9. Aviso de privacidad',
+    subtitle: 'Protocolo Único, Anexo 9. Se anexa al acta de hechos',
+    source: { doc: 'PU', at: 'Anexo 9' },
+    intro: NOTA + ' El texto del aviso es el del Protocolo y no se modifica. Lo que se captura es el consentimiento de quien firma.',
+    sections: [
+      { title: 'Consentimiento', fields: [{ id: 'lugar', label: 'Lugar' }, { id: 'fecha', label: 'Fecha', type: 'date' }, { id: 'nombre', label: 'Nombre de quien otorga el consentimiento' }, { id: 'calidad', label: 'En calidad de', type: 'select', options: ['Madre', 'Padre', 'Persona tutora o cuidadora', 'Otra persona'] }] },
+    ],
+    signatures: ['Nombre y firma'],
+    footer:
+      'Texto del Anexo 9. Responsable: Secretaría de Educación y Deporte del Estado de Chihuahua, Avenida Venustiano Carranza 803, 3er piso, Col. Centro, C.P. 31350, Chihuahua, Chih., teléfonos 614 429 3300 ext. 12218 y 12239. Finalidades: garantizar la protección y atención integral de NNA víctimas de violencia conforme al interés superior de la niñez; cumplir los procedimientos del Protocolo Único; generar información institucional para mejorar las políticas públicas; y notificar y compartir los datos pertinentes con las autoridades competentes de protección, justicia y salud. Datos que se recaban: de la madre, padre, tutor o cuidadora, nombre, teléfono, correo y firma; de la persona educanda, nombre, edad, sexo o género, escuela, nivel, situación de salud emocional o física relacionada con los hechos y la información proporcionada en la atención. Datos sensibles: salud física, mental o emocional; origen étnico, discapacidad, situación migratoria o condición especial; y los hechos de acoso escolar, violencia sexual, maltrato o violencia digital. Transferencias: Fiscalía General del Estado, PPNNA, Sistema DIF estatal o municipal, Secretaría de Salud y autoridades educativas locales, municipales y federales, o cualquier otra autoridad competente conforme a la ley. Derechos ARCO, portabilidad y revocación del consentimiento: ante la Unidad de Transparencia de la SEyD, Av. Venustiano Carranza 803, 4° piso, Col. Centro, C.P. 31350, Chihuahua, correo transparenciaseyd@chihuahuaedu.gob.mx, o por la Plataforma Nacional de Transparencia. Las versiones actualizadas del aviso estarán en educacion.chihuahua.gob.mx. Consulta el texto completo en el Anexo 9 del Protocolo.',
   },
 ];
