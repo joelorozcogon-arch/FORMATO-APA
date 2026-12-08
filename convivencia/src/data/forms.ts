@@ -245,6 +245,37 @@ FORMS_RC.push(
   },
 );
 
+FORMS_RC.push({
+  id: 'rc02', title: 'Anexo 02 RC.02 · Aviso de privacidad simplificado', subtitle: 'Lineamientos para la Atención de Conflictos en el Sector Educativo',
+  source: srcLAC('Anexo 02 RC.02'),
+  intro: 'El texto del aviso es el del formato oficial. Los espacios en blanco corresponden a los datos del responsable, que deben capturarse en cada caso.',
+  sections: [
+    {
+      title: 'Responsable del tratamiento',
+      fields: [
+        { id: 'resp', label: 'Nombre del responsable' },
+        { id: 'dom', label: 'Domicilio (calle, número, colonia, C.P.)' },
+        { id: 'web', label: 'Página web' },
+        { id: 'tel', label: 'Teléfono' },
+      ],
+    },
+    {
+      title: 'Unidad de Transparencia (derechos ARCOP)',
+      fields: [
+        { id: 'utdom', label: 'Domicilio de la Unidad de Transparencia' },
+        { id: 'utweb', label: 'Página web' },
+        { id: 'uttel', label: 'Teléfono y extensión' },
+        { id: 'utmail', label: 'Correo electrónico' },
+      ],
+    },
+    { title: 'Fechas', fields: [{ id: 'fecha', label: 'Fecha de elaboración', type: 'date' }] },
+  ],
+  signatures: ['Nombre completo y firma de consentimiento', 'Fecha'],
+  footer:
+    'Texto del formato oficial. Responsable: es responsable del tratamiento y salvaguarda de los datos personales conforme al artículo 66 de la Ley de Protección de Datos Personales del Estado de Chihuahua y sus lineamientos. Datos que se recaban: del personal directivo, docente o de apoyo, nombre completo, RFC, domicilio particular, teléfono, correo electrónico y firma autógrafa; de la madre, padre o tutor, de ser necesario, nombre completo, RFC, domicilio particular, teléfono y firma autógrafa. Datos sensibles: no se recaban. Finalidades: documentar y dar seguimiento a situaciones de convivencia escolar, integrar el expediente de la intervención educativa, facilitar la resolución pacífica y restaurativa, generar reportes internos y cumplir disposiciones legales. Transferencias: área de mediación, representación sindical u otras instancias de acompañamiento, Coordinación o Dirección Jurídica (revisión y validación de acuerdos), y Secretaría de Educación y Deporte (informes estadísticos), además de las que requiera una autoridad competente debidamente fundadas y motivadas. Derechos ARCOP: acceso, rectificación, cancelación u oposición y portabilidad, ante la Unidad de Transparencia o por la Plataforma Nacional de Transparencia. Teléfono de la Unidad de Transparencia que publica el formato: (614) 429-13-35, extensión 13133.',
+});
+FORMS_RC.sort((a, b) => a.id.localeCompare(b.id));
+
 FORMS.push(...FORMS_RC, ...FORMS_PU);
 
 export const getForm = (id: string) => FORMS.find((f) => f.id === id);
