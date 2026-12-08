@@ -10,6 +10,7 @@ import { Formatos } from './pages/Formatos';
 import { Consulta } from './pages/Consulta';
 import { Directorio } from './pages/Directorio';
 import { Acerca } from './pages/Acerca';
+import { Vigencia } from './pages/Vigencia';
 
 const NAV = [
   { to: '/', label: 'Inicio', icon: Icon.home },
@@ -38,6 +39,7 @@ export function App() {
     case '/consulta': page = <Consulta />; break;
     case '/directorio': page = <Directorio />; break;
     case '/acerca': page = <Acerca />; break;
+    case '/vigencia': page = <Vigencia />; break;
     default: page = <Home />;
   }
 
@@ -67,7 +69,7 @@ export function App() {
         {page}
       </main>
       <p className="footer">
-        Herramienta de consulta. No es una publicación oficial ni sustituye el texto del Periódico Oficial. <a href="#/acerca">Acerca de</a>
+        Herramienta de consulta. No es una publicación oficial ni sustituye el texto del Periódico Oficial. <a href="#/vigencia">Vigencia y plazos</a> · <a href="#/acerca">Acerca de</a>
       </p>
       <nav className="bottomnav" aria-label="Principal móvil">
         {NAV.map((n) => (

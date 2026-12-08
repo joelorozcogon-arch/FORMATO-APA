@@ -74,18 +74,7 @@ export function Conflictos() {
       </Acc>
 
       <h2>Plazos de implementación</h2>
-      <p>Los transitorios de los Lineamientos fijan plazos para que el sistema empiece a operar. Mientras tanto los registros se hacen en físico o con los medios disponibles. <Src doc="LAC" at="transitorios" /></p>
-      <table>
-        <thead><tr><th>Qué</th><th>Plazo</th><th>Fecha aproximada</th></tr></thead>
-        <tbody>
-          <tr><td>Entrada en vigor del Acuerdo</td><td>Día siguiente a su publicación (17 de octubre de 2026)</td><td>18 de octubre de 2026</td></tr>
-          <tr><td>SEyD habilita el sistema y la captura automatizada de expedientes. Los anexos deben estar disponibles en las plataformas al iniciar operaciones (transitorios segundo y sexto)</td><td>No más de 180 días naturales desde la entrada en vigor</td><td>Hacia el 16 de abril de 2027</td></tr>
-          <tr><td>Servicios Educativos del Estado de Chihuahua emite o adecúa sus lineamientos (tercero)</td><td>180 días naturales</td><td>Hacia el 16 de abril de 2027</td></tr>
-          <tr><td>Áreas administrativas armonizan sus manuales de organización y procedimientos (cuarto)</td><td>No más de 180 días hábiles desde la vigencia</td><td>Depende del calendario oficial, no se calculó</td></tr>
-          <tr><td>SEyD y Servicios Educativos firman convenios con las secciones 42 y 8 del SNTE (séptimo)</td><td>90 días naturales desde la publicación. Las demás entidades educativas, 90 días desde la entrada en vigor</td><td>Hacia el 15 de enero de 2027, y el 16 de enero para las demás</td></tr>
-        </tbody>
-      </table>
-      <p className="muted">Las fechas son un cálculo de esta aplicación contando días corridos, con el primer día el de la entrada en vigor. Confirma con tu autoridad cómo cuenta cada plazo. Los asuntos de mediación que ya estaban en trámite los resuelve la instancia que los conoce hasta su conclusión (quinto).</p>
+      <p>Los transitorios de los Lineamientos dan hasta 180 días naturales para habilitar el sistema de expedientes. Mientras tanto los registros se hacen en físico o con los medios disponibles. Las fechas de este y los demás documentos están en <a href="#/vigencia">vigencia y plazos</a>. <Src doc="LAC" at="transitorios" /></p>
       <h2>Lo que conviene tener presente</h2>
       <ul>
         <li>La participación es voluntaria. Las partes pueden estar acompañadas por su representación sindical, cuando son personal agremiado, sin que sustituya su decisión personal (art. 14).</li>
