@@ -1,0 +1,250 @@
+import type { FormDef } from '../components/FormDoc';
+import { FORMS_PU } from './forms-pu';
+
+const identidadDocente = [
+  { id: 'nombre', label: 'Nombre completo' },
+  { id: 'cct', label: 'CCT del centro de trabajo' },
+  { id: 'empleado', label: 'Número de empleado' },
+  { id: 'zona', label: 'Zona escolar' },
+  { id: 'contacto', label: 'Teléfono o correo para notificaciones' },
+];
+
+export const FORMS: FormDef[] = [
+  {
+    id: 'solicitud-proteccion',
+    title: 'Solicitud de protección (procedimiento cautelar u ordinario)',
+    subtitle: 'Protocolo de Protección Docente, Acuerdo 142/2026, numerales 5.1.2 y 5.2.2',
+    source: { doc: 'PPD', at: 'el Acuerdo 142/2026, numerales 5.1.2 y 5.2.2' },
+    intro:
+      'Reúne el contenido mínimo que pide el Acuerdo. En el procedimiento cautelar la solicitud puede hacerse por teléfono, mensaje o correo; en el ordinario debe ser por escrito. Úsalo como guion o como escrito.',
+    warning:
+      'Si el riesgo es inminente no esperes a llenar este formato: avisa primero a tu autoridad escolar y pide ayuda de emergencia. Después lo completas.',
+    sections: [
+      { title: 'Datos de quien solicita', fields: identidadDocente },
+      {
+        title: 'Procedimiento',
+        fields: [
+          { id: 'proc', label: 'Procedimiento que solicito', type: 'select', options: ['Cautelar (riesgo grave o inminente)', 'Ordinario (riesgo no inmediato)'] },
+          { id: 'fecha', label: 'Fecha de la solicitud', type: 'date' },
+        ],
+      },
+      {
+        title: 'Hechos',
+        fields: [
+          { id: 'hechos', label: 'Descripción de los hechos que generan la solicitud', type: 'textarea', rows: 6, hint: 'Qué pasó, cuándo, dónde y quién estuvo presente. Solo hechos, sin juicios.' },
+          { id: 'fuente', label: 'Origen o fuente del riesgo, si es conocida', type: 'textarea', rows: 2 },
+          { id: 'vinculo', label: 'Relación de los hechos con mi función educativa', type: 'textarea', rows: 2, hint: 'El Protocolo solo aplica si existe esa relación.' },
+        ],
+      },
+      {
+        title: 'Pruebas',
+        fields: [{ id: 'pruebas', label: 'Elementos de prueba disponibles, o los que el Comité pueda recabar', type: 'textarea', rows: 3, hint: 'Mensajes, capturas, grabaciones, testigos, partes, actas.' }],
+      },
+    ],
+    signatures: ['Nombre y firma de quien solicita', 'Sello o firma de quien recibe'],
+  },
+  {
+    id: 'solicitud-denuncia-infundada',
+    title: 'Solicitud de acompañamiento ante denuncia o queja infundada',
+    subtitle: 'Protocolo de Protección Docente, Acuerdo 142/2026, numeral 5.3.2',
+    source: { doc: 'PPD', at: 'el Acuerdo 142/2026, numeral 5.3.2' },
+    intro: 'Aplica cuando eres la persona señalada en una queja administrativa, queja ante derechos humanos, denuncia penal, demanda civil o laboral. Debes anexar copia del documento con el que se ejerce la acción en tu contra.',
+    sections: [
+      { title: 'Datos de quien solicita', fields: identidadDocente },
+      {
+        title: 'Acción en mi contra',
+        fields: [
+          { id: 'tipo', label: 'Tipo de acción', type: 'select', options: ['Queja administrativa', 'Queja ante organismo de derechos humanos', 'Denuncia penal', 'Demanda civil', 'Demanda laboral', 'Otra'] },
+          { id: 'fechaDoc', label: 'Fecha del documento', type: 'date' },
+          { id: 'hechos', label: 'Descripción de los hechos', type: 'textarea', rows: 6 },
+          { id: 'anexo', label: 'Documento que anexo (copia)', hint: 'Es requisito del Acuerdo.' },
+        ],
+      },
+    ],
+    signatures: ['Nombre y firma de quien solicita', 'Sello o firma de quien recibe'],
+  },
+  {
+    id: 'recurso-revision',
+    title: 'Recurso de revisión ante el Comité General',
+    subtitle: 'Protocolo de Protección Docente, Acuerdo 142/2026, Capítulo octavo',
+    source: { doc: 'PPD', at: 'el Acuerdo 142/2026, Capítulo octavo' },
+    intro: 'Se presenta ante el Comité Técnico, por cualquier medio habilitado, dentro de tres días hábiles contados desde la notificación. Contiene los seis elementos mínimos que exige el Acuerdo.',
+    sections: [
+      { title: 'Persona interviniente', fields: [{ id: 'nombre', label: 'Nombre completo' }, { id: 'contacto', label: 'Datos de contacto' }] },
+      {
+        title: 'Inconformidad',
+        fields: [
+          { id: 'determinacion', label: 'Determinación de la que me inconformo', type: 'textarea', rows: 3 },
+          { id: 'fechaNotif', label: 'Fecha en que me fue notificada', type: 'date' },
+          { id: 'argumentos', label: 'Argumentos por los que no estoy conforme', type: 'textarea', rows: 6 },
+          { id: 'pruebas', label: 'Pruebas que ofrezco, en su caso', type: 'textarea', rows: 3 },
+        ],
+      },
+    ],
+    signatures: ['Firma o huella de la persona interviniente', 'Sello o firma de quien recibe'],
+  },
+];
+
+
+const partes = { title: 'Información de las partes', fields: [
+  { id: 'p1', label: 'Parte 1: nombre completo y cargo o función' },
+  { id: 'p2', label: 'Parte 2: nombre completo y cargo o función' },
+  { id: 'p3', label: 'Otras partes (si las hay)', type: 'textarea' as const, rows: 2 },
+] };
+const lugarFecha = { id: 'lugarFecha', label: 'Lugar y fecha' };
+const firmasRC = ['Firma de las partes', 'Firma del personal directivo', 'Firma del representante sindical o acompañante (según corresponda)', 'Nombre y firma de la persona intérprete (en su caso)'];
+const srcLAC = (at: string) => ({ doc: 'LAC' as const, at });
+
+export const FORMS_RC: FormDef[] = [
+  {
+    id: 'rc01', title: 'Anexo 01 RC.01 · Registro de conflicto', subtitle: 'Lineamientos para la Atención de Conflictos en el Sector Educativo',
+    source: srcLAC('Anexo 01 RC.01'),
+    footer: 'Reproduce los campos del Anexo 01 RC.01 de los Lineamientos. Es una réplica de apoyo; el registro oficial se hace en el sistema de expediente electrónico que implemente la SEyD (arts. 15 y 16).',
+    sections: [
+      { title: 'Datos de quien registra', fields: [lugarFecha, { id: 'nombre', label: 'Nombre' }, { id: 'cargo', label: 'Cargo' }, { id: 'cct', label: 'Centro escolar y C.C.T.' }, { id: 'turno', label: 'Turno' }, { id: 'contacto', label: 'Correo electrónico y celular' }] },
+      { title: 'Condiciones de las partes', fields: [
+        { id: 'indigena', label: '¿Alguna de las partes pertenece a pueblo o comunidad indígena?', type: 'select', options: ['Sí', 'No'] },
+        { id: 'indigenaEsp', label: 'Especificar' },
+        { id: 'interprete', label: '¿Alguna de las partes requiere servicio de interpretación o traducción?', type: 'select', options: ['Sí', 'No'] },
+        { id: 'lengua', label: 'Lengua materna o hablante de' },
+      ] },
+      { title: 'Relato', fields: [{ id: 'relato', label: '¿Qué sucedió, cómo se enteró de lo sucedido y a quién informó sobre la situación? (especifique fecha, modo y lugar)', type: 'textarea', rows: 8 }] },
+    ],
+    signatures: ['Nombre, firma y cargo de la persona que relata el conflicto'],
+  },
+  {
+    id: 'rc03', title: 'Anexo 03 RC.03 · Entrevista individual', subtitle: 'Lineamientos para la Atención de Conflictos en el Sector Educativo',
+    source: srcLAC('Anexo 03 RC.03'),
+    sections: [{ title: 'Entrevista', fields: [
+      { id: 'percepcion', label: 'Percepción del conflicto', type: 'textarea', rows: 5 },
+      { id: 'emociones', label: 'Emociones y sentimientos expresados', type: 'textarea', rows: 5 },
+      { id: 'expectativas', label: 'Expectativas respecto a la resolución del conflicto', type: 'textarea', rows: 5 },
+      { id: 'entrevistada', label: 'Nombre, cargo, correo electrónico y celular de la persona entrevistada' },
+    ] }],
+    signatures: ['Nombre y firma de la persona entrevistada', 'Nombre y firma de la persona intérprete (en su caso)'],
+  },
+  {
+    id: 'rc04', title: 'Anexo 04 RC.04 · Resultados de la entrevista', subtitle: 'Lineamientos para la Atención de Conflictos en el Sector Educativo',
+    source: srcLAC('Anexo 04 RC.04'),
+    sections: [{ title: 'Percepción, emociones y expectativas', fields: [{ id: 'resultados', label: 'Resultado del análisis (causas del conflicto, intereses de las partes y viabilidad de MASC)', type: 'textarea', rows: 12 }] }],
+    signatures: ['Nombre, firma y cargo de la persona entrevistadora'],
+  },
+  {
+    id: 'rc05', title: 'Anexo 05 RC.05 · Minuta de la reunión conjunta', subtitle: 'Lineamientos para la Atención de Conflictos en el Sector Educativo',
+    source: srcLAC('Anexo 05 RC.05'),
+    sections: [
+      { title: 'Datos', fields: [lugarFecha] },
+      partes,
+      { title: 'Minuta', fields: [{ id: 'minuta', label: 'Acuerdos establecidos, fecha de cumplimiento y fecha programada para seguimiento', type: 'textarea', rows: 10 }] },
+    ],
+    signatures: firmasRC,
+  },
+  {
+    id: 'rc06', title: 'Anexo 06 RC.06 · Seguimiento y modificación de acuerdos', subtitle: 'Lineamientos para la Atención de Conflictos en el Sector Educativo',
+    source: srcLAC('Anexo 06 RC.06'),
+    sections: [
+      { title: 'Datos', fields: [lugarFecha] },
+      partes,
+      { title: 'Modificación', fields: [{ id: 'mod', label: 'Si los acuerdos fueron modificados: justifique las razones, describa los nuevos compromisos y precise la fecha programada para su cumplimiento y seguimiento', type: 'textarea', rows: 8 }] },
+    ],
+    signatures: firmasRC,
+    footer: 'Declaración del formato oficial: “Manifiesto mi conformidad con la modificación de los acuerdos previamente establecidos, reconociendo que el motivo expuesto para dicho cambio es válido y justificable. Me comprometo a cumplir con los nuevos acuerdos asumidos en esta reunión, con el objetivo de avanzar en la resolución del conflicto de manera constructiva y colaborativa.”',
+  },
+  {
+    id: 'rc07', title: 'Anexo 07 RC.07 · Constancia de no continuidad del proceso', subtitle: 'Lineamientos para la Atención de Conflictos en el Sector Educativo',
+    source: srcLAC('Anexo 07 RC.07'),
+    sections: [
+      { title: 'Datos', fields: [lugarFecha] },
+      partes,
+      { title: 'Motivo', fields: [{ id: 'motivo', label: 'Motivo de la no continuidad', type: 'textarea', rows: 8 }] },
+    ],
+    signatures: ['Nombre y firma de las partes', 'Nombre y firma de la persona que atiende el conflicto', 'Nombre y firma del representante sindical o acompañante (según corresponda)', 'Nombre y firma de la persona intérprete (en su caso)'],
+    footer: 'Declaración del formato oficial: “Manifiesto que no estoy de acuerdo en continuar con el proceso de diálogo y/o el cumplimiento de los acuerdos previamente establecidos, siendo consciente que el proceso se canalizará a la autoridad superior inmediata.”',
+  },
+];
+
+
+const _decl = (txt: string) => `Declaración del formato oficial: “${txt}”`;
+const _firmas = ['Nombre y firma de las partes', 'Nombre y firma de la persona que atiende el conflicto', 'Nombre y firma del representante sindical o acompañante (según corresponda)', 'Nombre y firma de la persona intérprete (en su caso)'];
+
+FORMS_RC.push(
+  {
+    id: 'rc08', title: 'Anexo 08 RC.08 · Cumplimiento total de acuerdos', subtitle: 'Lineamientos para la Atención de Conflictos en el Sector Educativo',
+    source: srcLAC('Anexo 08 RC.08'),
+    sections: [{ title: 'Datos', fields: [lugarFecha] }, partes, { title: 'Minuta de la reunión', fields: [{ id: 'minuta', label: 'Minuta de la reunión', type: 'textarea', rows: 8 }] }],
+    signatures: _firmas,
+    footer: _decl('Manifiesto estar de acuerdo con la solución del conflicto, comprometiéndome firmemente a dar cumplimiento a los acuerdos establecidos.'),
+  },
+  {
+    id: 'rc09', title: 'Anexo 09 RC.09 · Constancia de inconformidad del proceso con esta instancia', subtitle: 'Lineamientos para la Atención de Conflictos en el Sector Educativo',
+    source: srcLAC('Anexo 09 RC.09'),
+    sections: [{ title: 'Datos', fields: [lugarFecha] }, partes, { title: 'Minuta de la reunión', fields: [{ id: 'minuta', label: 'Minuta de la reunión', type: 'textarea', rows: 8 }] }],
+    signatures: _firmas,
+    footer: _decl('Manifiesto que no estoy de acuerdo en continuar con el proceso de diálogo y/o el cumplimiento de los acuerdos previamente establecidos, siendo consciente que el proceso se canalizará a la autoridad superior inmediata.'),
+  },
+  {
+    id: 'rc10', title: 'Anexo 10 RC.10 · Invitación al proceso de mediación', subtitle: 'Lineamientos para la Atención de Conflictos en el Sector Educativo',
+    source: srcLAC('Anexo 10 RC.10'),
+    sections: [
+      {
+        title: 'Datos de la invitación',
+        fields: [
+          { id: 'exp', label: 'Expediente No.' },
+          { id: 'fecha', label: 'Fecha', type: 'date' },
+          { id: 'invitada', label: 'Nombre completo de la persona invitada' },
+          { id: 'cargo', label: 'Cargo de la persona invitada' },
+          { id: 'escuela', label: 'Escuela y CCT al que pertenece' },
+          { id: 'cita', label: 'Fecha de la cita', type: 'date' },
+          { id: 'hora', label: 'Hora de la cita', type: 'time' },
+          { id: 'facilitador', label: 'Persona facilitadora encargada del proceso' },
+          { id: 'area', label: 'Área, Departamento o Unidad de Mediación y domicilio' },
+          { id: 'tel', label: 'Teléfonos para informes o aclaraciones' },
+        ],
+      },
+    ],
+    signatures: ['Nombre y firma de la persona titular del área, unidad o departamento de mediación'],
+    footer: 'Texto del formato oficial: con fundamento en el artículo 8 fracciones XX y XXII y 170 de la Ley Estatal de Educación se hace la cordial invitación a ser parte de un procedimiento que tendrá la finalidad de facilitar las vías del diálogo y la búsqueda de común acuerdo. Verifica los artículos en tu ejemplar.',
+  },
+  {
+    id: 'rc11', title: 'Anexo 11 RC.11 · Aceptación al proceso de mediación y compromiso de confidencialidad', subtitle: 'Lineamientos para la Atención de Conflictos en el Sector Educativo',
+    source: srcLAC('Anexo 11 RC.11'),
+    sections: [
+      {
+        title: 'Datos',
+        fields: [
+          { id: 'exp', label: 'Expediente' },
+          { id: 'fecha', label: 'Fecha', type: 'date' },
+          { id: 'hora', label: 'Hora', type: 'time' },
+          { id: 'participantes', label: 'Nombre de participantes', type: 'textarea', rows: 2 },
+          { id: 'area', label: 'Instalaciones del Área, Departamento o Unidad de Mediación (domicilio)' },
+        ],
+      },
+    ],
+    signatures: ['Nombre y firma del participante', 'Nombre y firma de la persona facilitadora', 'Nombre y firma de la persona intérprete (en su caso)', 'Representante sindical o acompañante (según corresponda)'],
+    footer: 'El formato oficial incluye un compromiso de confidencialidad (con la excepción de información que revele un posible delito) y una aceptación de participación voluntaria, sin garantía de acuerdo, de buena fe. Este formato reproduce solo los datos. Consulta el texto completo en el Anexo 11 RC.11 de los Lineamientos.',
+  },
+  {
+    id: 'rc12', title: 'Anexo 12 RC.12 · Constancia de asistencia', subtitle: 'Lineamientos para la Atención de Conflictos en el Sector Educativo',
+    source: srcLAC('Anexo 12 RC.12'),
+    sections: [
+      {
+        title: 'Datos',
+        fields: [
+          { id: 'fecha', label: 'Fecha de expedición', type: 'date' },
+          { id: 'nombre', label: 'Nombre de la persona que acudió' },
+          { id: 'dia', label: 'Día de asistencia', type: 'date' },
+          { id: 'horario', label: 'Horario' },
+          { id: 'otra', label: 'Persona con quien existe el conflicto' },
+          { id: 'area', label: 'Área, Departamento o Unidad de Mediación y Convivencia (domicilio)' },
+          { id: 'tel', label: 'Teléfono para informes' },
+        ],
+      },
+    ],
+    signatures: ['Nombre de la persona facilitadora adscrita al área, unidad o departamento de Mediación y Convivencia'],
+    footer: 'Texto del formato oficial: la constancia se expide con la finalidad de justificar la salida del centro escolar, para los fines administrativos conducentes.',
+  },
+);
+
+FORMS.push(...FORMS_RC, ...FORMS_PU);
+
+export const getForm = (id: string) => FORMS.find((f) => f.id === id);
