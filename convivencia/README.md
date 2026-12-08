@@ -9,7 +9,7 @@ No es una publicación oficial. Cada paso indica el numeral del documento para c
 - Protección docente: orientador de procedimiento, derechos, recurso de revisión y calculadora de días hábiles.
 - Convivencia escolar: prevención, faltas y medidas, atención de incidentes, inconformidades, AEC, Consejo Escolar y lista para el CTE.
 - Conflictos entre personal: etapas de los Lineamientos.
-- Formatos imprimibles: anexos 1 a 8 del Protocolo Único, formatos RC.01 a RC.12 (completos salvo RC.13 y RC.14) de los Lineamientos y escritos de apoyo para protección docente.
+- Formatos imprimibles: anexos 1 a 8 del Protocolo Único, formatos RC.01 a RC.14 de los Lineamientos (RC.11, RC.13 y RC.14 resumen el texto fijo) y escritos de apoyo para protección docente.
 - Directorio de servicios del Protocolo Único y directorio propio del usuario.
 
 ## Privacidad
@@ -29,4 +29,3 @@ La carpeta `dist/` es estática y se puede subir a cualquier hosting (GitHub Pag
 - Los textos de los documentos se tomaron de PDF escaneados con OCR y se contrastaron visualmente solo en las páginas citadas. Antes de difundirla, conviene una revisión completa contra el texto publicado.
 - El Protocolo de Protección Docente no publica teléfonos ni correos del Comité Técnico. La aplicación no los inventa.
 - El cómputo de días hábiles es un apoyo de la aplicación, no texto de los Acuerdos.
-- Los formatos RC.13 y RC.14 de los Lineamientos (convenio de mediación y manifestación de voluntad para remediación) no se reproducen.

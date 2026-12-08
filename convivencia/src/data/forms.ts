@@ -274,6 +274,90 @@ FORMS_RC.push({
   footer:
     'Texto del formato oficial. Responsable: es responsable del tratamiento y salvaguarda de los datos personales conforme al artículo 66 de la Ley de Protección de Datos Personales del Estado de Chihuahua y sus lineamientos. Datos que se recaban: del personal directivo, docente o de apoyo, nombre completo, RFC, domicilio particular, teléfono, correo electrónico y firma autógrafa; de la madre, padre o tutor, de ser necesario, nombre completo, RFC, domicilio particular, teléfono y firma autógrafa. Datos sensibles: no se recaban. Finalidades: documentar y dar seguimiento a situaciones de convivencia escolar, integrar el expediente de la intervención educativa, facilitar la resolución pacífica y restaurativa, generar reportes internos y cumplir disposiciones legales. Transferencias: área de mediación, representación sindical u otras instancias de acompañamiento, Coordinación o Dirección Jurídica (revisión y validación de acuerdos), y Secretaría de Educación y Deporte (informes estadísticos), además de las que requiera una autoridad competente debidamente fundadas y motivadas. Derechos ARCOP: acceso, rectificación, cancelación u oposición y portabilidad, ante la Unidad de Transparencia o por la Plataforma Nacional de Transparencia. Teléfono de la Unidad de Transparencia que publica el formato: (614) 429-13-35, extensión 13133.',
 });
+
+const _persona = (n: number) => [
+  { id: `p${n}nombre`, label: `Persona usuaria ${n}: nombre completo` },
+  { id: `p${n}edad`, label: 'Edad' },
+  { id: `p${n}civil`, label: 'Estado civil' },
+  { id: `p${n}dom`, label: 'Domicilio y teléfono' },
+  { id: `p${n}id`, label: 'Identificación oficial vigente (tipo, número de folio, expedida por)' },
+  { id: `p${n}puesto`, label: 'Puesto que desempeña' },
+  { id: `p${n}escuela`, label: 'Escuela, CCT y ciudad donde labora' },
+];
+
+FORMS_RC.push(
+  {
+    id: 'rc13', title: 'Anexo 13 RC.13 · Convenio de mediación', subtitle: 'Lineamientos para la Atención de Conflictos en el Sector Educativo. Lo elabora la persona facilitadora',
+    source: srcLAC('Anexo 13 RC.13'),
+    intro: 'Este convenio lo celebra la persona facilitadora adscrita al DMC o la UMC. Aquí se captura lo que varía en cada caso. Las declaraciones y cláusulas del formato oficial se resumen al final, y el texto completo está en el Anexo 13 RC.13.',
+    sections: [
+      {
+        title: 'Datos del expediente',
+        fields: [
+          { id: 'exp', label: 'Expediente' },
+          { id: 'convenio', label: 'Convenio No.' },
+          { id: 'fecha', label: 'Fecha', type: 'date' },
+          { id: 'hora', label: 'Hora', type: 'time' },
+          { id: 'area', label: 'Departamento o Unidad de Mediación y Convivencia (subsistema y domicilio)' },
+          { id: 'facilitador', label: 'Persona facilitadora' },
+        ],
+      },
+      {
+        title: 'Antecedentes',
+        fields: [
+          { id: 'fsolicitud', label: 'Fecha en que la persona usuaria solicitó la intervención', type: 'date' },
+          { id: 'conflicto', label: 'Conflicto que motivó la solicitud', type: 'textarea', rows: 4, hint: 'Circunstancias de tiempo, lugar y modo, de forma clara y resumida.' },
+          { id: 'finvitacion', label: 'Fecha y folio de la invitación a la persona usuaria invitada' },
+          { id: 'fsesion', label: 'Fecha de la sesión conjunta', type: 'date' },
+        ],
+      },
+      { title: 'Persona usuaria 1', fields: _persona(1) },
+      { title: 'Persona usuaria 2', fields: _persona(2) },
+      {
+        title: 'Acuerdos (cláusula primera)',
+        fields: [
+          { id: 'ac1', label: 'Acuerdo 1', type: 'textarea', rows: 2 },
+          { id: 'ac2', label: 'Acuerdo 2', type: 'textarea', rows: 2, hint: 'El formato oficial incluye el compromiso de mantener una convivencia cordial y respetuosa, de forma personal y por medios electrónicos, virtuales o digitales.' },
+          { id: 'ac3', label: 'Otros acuerdos', type: 'textarea', rows: 3 },
+        ],
+      },
+    ],
+    signatures: ['Nombre y firma, persona usuaria 1', 'Nombre y firma, persona usuaria 2', 'Persona facilitadora', 'Titular del Departamento o Unidad de Mediación', 'Persona intérprete (en su caso)'],
+    footer:
+      'Resumen del formato oficial. Declaraciones: las partes manifiestan su voluntad de sujetarse al diálogo asistido, reconocen la personalidad con que comparecen, declaran bajo protesta de decir verdad dónde laboran, y saben que el proceso se rige por los principios de la Ley General de Mecanismos Alternativos de Solución de Controversias, principalmente la confidencialidad. Se les informa que las obligaciones de contenido ético o moral pueden constar en el convenio sin ser susceptibles de ejecución coactiva, que los acuerdos deben cumplirse en los términos pactados, que en caso de incumplimiento se aplican las acciones de seguimiento de los Lineamientos, y que el área da seguimiento. Cláusulas: segunda, que no existe dolo, mala fe, error, lesión ni violencia, y que pueden acudir a una remediación para un convenio modificatorio; tercera, lectura, aprobación, ratificación y firma.',
+  },
+  {
+    id: 'rc14', title: 'Anexo 14 RC.14 · Manifestación de voluntad para participar en proceso de remediación', subtitle: 'Lineamientos para la Atención de Conflictos en el Sector Educativo',
+    source: srcLAC('Anexo 14 RC.14'),
+    sections: [
+      {
+        title: 'Datos',
+        fields: [
+          { id: 'area', label: 'Departamento o Unidad de Mediación y Convivencia' },
+          { id: 'folio', label: 'Folio del expediente' },
+          { id: 'fecha', label: 'Fecha', type: 'date' },
+          { id: 'lugar', label: 'Lugar' },
+        ],
+      },
+      {
+        title: 'Identificación de la persona participante',
+        fields: [
+          { id: 'nombre', label: 'Nombre completo' },
+          { id: 'cargo', label: 'Cargo o función dentro del sector educativo' },
+          { id: 'centro', label: 'Centro de trabajo o institución educativa' },
+          { id: 'nivel', label: 'Nivel educativo, según corresponda' },
+          { id: 'municipio', label: 'Municipio' },
+          { id: 'traductora', label: 'Persona traductora (en su caso)' },
+        ],
+      },
+      { title: 'Recepción', fields: [{ id: 'frecepcion', label: 'Fecha de recepción', type: 'date' }, { id: 'recibe', label: 'Quien recibe o da fe del documento (nombre y cargo)' }, { id: 'lengua', label: 'Lengua materna de la persona intérprete (en su caso)' }] },
+    ],
+    signatures: ['Nombre y firma de la persona participante', 'Nombre y firma de la persona facilitadora', 'Nombre y firma de quien recibe o da fe del documento', 'Nombre y firma de la persona intérprete (en su caso)'],
+    footer:
+      'Resumen del formato oficial. Antecedentes: la persona firmante participó en un proceso de mediación cuyos acuerdos o convenio tuvieron seguimiento, y en esa fase se advirtió su incumplimiento total o parcial. Manifestación: de manera libre, informada y voluntaria, la persona manifiesta su disposición a participar en un proceso de remediación, entiende que su finalidad es abrir un nuevo espacio de diálogo para analizar las causas del incumplimiento y, en su caso, construir acuerdos actualizados, y que participa sin presión ni coacción. Compromiso: conducirse con respeto, apertura y buena fe. Los nuevos acuerdos constarán en un nuevo convenio firmado por las partes y por las personas servidoras públicas que intervengan. Nota del formato: aceptar participar no implica la obligación de llegar a un acuerdo, sino la disposición de dialogar y explorar alternativas.',
+  },
+);
+
 FORMS_RC.sort((a, b) => a.id.localeCompare(b.id));
 
 FORMS.push(...FORMS_RC, ...FORMS_PU);
